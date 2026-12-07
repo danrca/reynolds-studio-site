@@ -3,279 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reynolds Studio — Skies Over Europe &amp; Grid-Iron Strategy</title>
-<meta name="description" content="Reynolds Studio is Dan Reynolds' independent game studio. Fly B-17s, B-24s and Lancasters over Occupied Europe in Skies Over Europe, or call the plays in Grid-Iron Strategy.">
+<title>Reynolds Studio — Independent Games</title>
+<meta name="description" content="Reynolds Studio is Dan Reynolds' independent game studio, maker of Skies Over Europe, a heavy-bomber game for Windows, and Grid-Iron Strategy, a free play-calling football game for your browser.">
 <link rel="canonical" href="https://reynolds-studio.com/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Reynolds Studio">
 <meta property="og:url" content="https://reynolds-studio.com/">
-<meta property="og:title" content="Reynolds Studio — Skies Over Europe">
-<meta property="og:description" content="Fly B-17s, B-24s and Lancasters into the flak over Occupied Europe, 1943–45. Free demo for Windows.">
-<meta property="og:image" content="https://reynolds-studio.com/assets/og.jpg">
+<meta property="og:title" content="Reynolds Studio — Independent Games">
+<meta property="og:description" content="Skies Over Europe, a heavy-bomber game for Windows, and Grid-Iron Strategy, free play-calling football in your browser.">
+<meta property="og:image" content="https://reynolds-studio.com/assets/og-studio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Skies Over Europe — Heavy Bombers 1943–1945">
+<meta property="og:image:alt" content="Reynolds Studio — Skies Over Europe and Grid-Iron Strategy">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/studio-favicon.png">
+<link rel="apple-touch-icon" href="assets/studio-touch-icon.png">
 <link rel="preload" href="assets/fonts/stardos-stencil-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-  /* Fonts are self-hosted (licences in assets/fonts/) so no visitor data goes to a third party. */
-  @font-face{font-family:"Stardos Stencil";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/stardos-stencil-700-latin.woff2) format("woff2")}
-  @font-face{font-family:"Special Elite";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/special-elite-latin.woff2) format("woff2")}
-  @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/source-serif-4-latin.woff2) format("woff2")}
-
-  :root{
-    --night:#15170f; --olive:#23271a; --olive-2:#2f3422;
-    --paper:#ece3cc; --paper-2:#d9ceb2; --ink:#2a2418;
-    --brass:#c9a45a; --red:#a8382b; --muted:#a9a58f;
-    --max:1120px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--night);color:var(--paper);font:18px/1.6 "Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
-  img{max-width:100%;height:auto;display:block}
-  a{color:var(--brass)}
-  a:hover{color:var(--paper)}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-  .stencil{font-family:"Stardos Stencil",Impact,sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-  .type{font-family:"Special Elite","Courier New",monospace}
-  .eyebrow{font-family:"Special Elite",monospace;font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--brass)}
-
-  /* nav */
-  header.top{position:absolute;inset:0 0 auto 0;z-index:5}
-  header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
-  .brand{font-family:"Stardos Stencil",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);text-decoration:none;font-size:1.05rem;white-space:nowrap}
-  nav{white-space:nowrap}
-  nav a{color:var(--paper);text-decoration:none;margin-left:26px;font-size:.95rem;opacity:.85}
-  nav a:hover{opacity:1;color:var(--brass)}
-
-  /* hero */
-  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;
-    background:linear-gradient(180deg,rgba(21,23,15,.55) 0%,rgba(21,23,15,.2) 35%,rgba(21,23,15,.85) 78%,var(--night) 100%),url(assets/hero.jpg) center/cover no-repeat}
-  .hero .wrap{padding-top:96px;padding-bottom:9vh;width:100%}
-  .hero h1{font-size:clamp(3rem,9vw,6.6rem);line-height:.95;margin:.25em 0 .15em;color:var(--paper);text-shadow:0 3px 30px rgba(0,0,0,.6)}
-  .rule{width:90px;height:2px;background:var(--brass);margin:18px 0 20px}
-  .hero p.lede{max-width:40rem;font-size:1.2rem;color:#e6dcc3;margin:0 0 28px}
-  .btns{display:flex;flex-wrap:wrap;gap:14px}
-  .btn{display:inline-block;padding:14px 26px;font-family:"Stardos Stencil",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;font-size:1rem;border:2px solid var(--brass);transition:.15s}
-  .btn.primary{background:var(--brass);color:var(--night)}
-  .btn.primary:hover{background:var(--paper);border-color:var(--paper);color:var(--night)}
-  .btn.ghost{color:var(--paper)}
-  .btn.ghost:hover{background:rgba(201,164,90,.15);color:var(--paper)}
-
-  section{padding:96px 0}
-  h2{font-size:clamp(2rem,4.5vw,3rem);margin:.2em 0 .4em;line-height:1.05}
-  h3{font-family:"Stardos Stencil",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:1.25rem;margin:0 0 .4em;color:var(--brass)}
-
-  /* features */
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
-  .card{background:var(--olive);border:1px solid #3b402b;padding:28px}
-  .card p{margin:0;color:#d8cfb6}
-  .card ul{margin:0;padding-left:1.1em;color:#d8cfb6}
-  .card li{margin:.35em 0}
-
-  /* gallery */
-  .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:36px}
-  .gallery button{all:unset;cursor:zoom-in;display:block;border:1px solid #3b402b;overflow:hidden}
-  .gallery button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
-  .gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .3s}
-  .gallery button:hover img{transform:scale(1.04)}
-  /* g1 spans 4 of 6 columns and 2 rows: that box is ~16:9, so the main shot is not cropped */
-  .gallery .g1{grid-column:span 4;grid-row:span 2}
-  .gallery .g1 img{height:100%}
-  .gallery .g2,.gallery .g3{grid-column:span 2}
-  .gallery .g4,.gallery .g5{grid-column:span 3}
-
-  dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1600px)}
-  dialog::backdrop{background:rgba(10,10,6,.9)}
-  dialog img{max-height:88vh;width:auto;margin:auto;border:1px solid #555}
-  /* the close button sits inside the dialog: anything outside it is clipped by the browser */
-  dialog form{position:absolute;top:10px;right:10px;margin:0}
-  dialog button{background:rgba(21,23,15,.85);border:1px solid var(--brass);padding:8px 14px;color:var(--paper);font:inherit;font-size:.9rem;cursor:pointer;letter-spacing:.2em;text-transform:uppercase}
-  dialog button:hover,dialog button:focus-visible{background:var(--brass);color:var(--night);outline:none}
-
-  /* dossier block */
-  .dossier{background:var(--paper);color:var(--ink);padding:44px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.45);background-image:linear-gradient(rgba(0,0,0,.025) 1px,transparent 1px);background-size:100% 28px}
-  .dossier h3{color:var(--red)}
-  .dossier .stamp{position:absolute;top:26px;right:30px;border:3px solid var(--red);color:var(--red);padding:4px 12px;font-family:"Stardos Stencil",sans-serif;font-weight:700;letter-spacing:.15em;transform:rotate(6deg);opacity:.85}
-  .dossier dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 22px;margin:18px 0 0;font-family:"Special Elite",monospace;font-size:.98rem}
-  .dossier dt{text-transform:uppercase;letter-spacing:.08em;color:#6b5f45}
-  .dossier dd{margin:0}
-  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
-
-  /* grid-iron */
-  .gridiron{background:var(--olive)}
-  /* yard lines are drawn only on the green: an 84%-wide layer centred between the end zones (8%–92%) */
-  .field{position:relative;aspect-ratio:16/9;background:
-      linear-gradient(90deg,transparent calc(100% - 2px),rgba(255,255,255,.55) calc(100% - 2px)) center/84% 100% no-repeat,
-      repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 2px,transparent 2px 10%) center/84% 100% no-repeat,
-      linear-gradient(90deg,#7a2a22 0 8%,#2f6b35 8% 92%,#1f3d6b 92% 100%);
-    border:4px solid #e8e2cf;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-  .field span{font-family:"Stardos Stencil",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#fff;font-size:clamp(1.6rem,4vw,2.6rem);text-align:center;line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.35);background:rgba(0,0,0,.25);padding:14px 22px}
-
-  /* about / contact */
-  .about p{max-width:44rem}
-  footer{border-top:1px solid #33372a;padding:36px 0;color:var(--muted);font-size:.9rem}
-  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-
-  @media(max-width:860px){
-    .grid3{grid-template-columns:1fr}
-    .split{grid-template-columns:1fr}
-    .gallery{grid-template-columns:1fr 1fr}
-    .gallery .g1{grid-column:span 2;grid-row:auto}
-    .gallery .g2,.gallery .g3,.gallery .g4,.gallery .g5{grid-column:span 1}
-    nav a{margin-left:16px}
-    nav a.hide-sm{display:none}
-    .dossier{padding:30px 24px}
-    .dossier .stamp{position:static;display:inline-block;margin-bottom:12px}
-  }
-  @media(max-width:520px){
-    .brand{font-size:.95rem;letter-spacing:.06em}
-    nav a{margin-left:14px;font-size:.88rem}
-    .hide-xs{display:none}
-    dialog form{top:6px;right:6px}
-    dialog button{padding:5px 9px;font-size:.75rem;letter-spacing:.12em}
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  // Links to the old single-page site (#skies, #grid-iron) go to the new game pages.
+  (function () {
+    var moved = { '#skies': 'skies-over-europe/', '#grid-iron': 'grid-iron/' };
+    if (moved[location.hash]) location.replace(moved[location.hash]);
+  })();
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#">Reynolds Studio</a>
-    <nav>
-      <a href="#skies">Skies<span class="hide-xs"> Over Europe</span></a>
-      <a href="#grid-iron">Grid-Iron</a>
+    <a class="brand" href="./" aria-label="Reynolds Studio home" aria-current="page"><span class="mark" aria-hidden="true">R</span><span class="word">Reynolds Studio</span></a>
+    <nav aria-label="Main">
+      <a href="skies-over-europe/">Skies<span class="hide-xs"> Over Europe</span></a>
+      <a href="grid-iron/">Grid-Iron</a>
       <a class="hide-sm" href="#about">About</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="hero" id="top" style="padding:0">
+<main id="main">
+  <section class="hero hero-studio">
+    <div class="art" aria-hidden="true"><span class="a"></span><span class="b"></span></div>
     <div class="wrap">
-      <div class="eyebrow">Heavy Bomber Operations · 1943–1945</div>
-      <h1 class="stencil">Skies Over<br>Europe</h1>
+      <div class="eyebrow">Independent game studio</div>
+      <h1 class="stencil">Reynolds<br>Studio</h1>
       <div class="rule"></div>
-      <p class="lede">Fly B-17s, B-24s and Lancasters into the flak over Occupied Europe. Take off from an English airfield, lead your group across the Channel, find the target through the cloud — and then try to get everyone home.</p>
+      <p class="lede">Strategy games by Dan Reynolds. Fly a tour of heavy-bomber operations over Occupied Europe, or take the headset and call every play on game day.</p>
       <div class="btns">
-        <a class="btn primary" href="https://reynoldsstudio.itch.io/skies-over-europe">Get it on itch.io</a>
-        <a class="btn ghost" href="#skies">Mission briefing</a>
+        <a class="btn primary" href="#games">Our games</a>
+        <a class="btn ghost" href="#about">About the studio</a>
       </div>
     </div>
   </section>
 
-  <section id="skies">
+  <section id="games">
     <div class="wrap">
-      <div class="eyebrow">A top-down game for Windows</div>
-      <h2 class="stencil">Fly the mission</h2>
-      <p style="max-width:44rem;color:#d8cfb6">Choose your aircraft and crew, read the forecast, and fly ten targets — from a Channel convoy and the Atlantic Wall to the Ruhr dams and a synthetic oil plant deep in Germany.</p>
+      <div class="eyebrow">The games</div>
+      <h2 class="stencil">Pick your campaign</h2>
 
-      <div class="grid3">
-        <div class="card">
-          <h3>Bomb run</h3>
-          <ul>
-            <li>B-17F, B-17G, B-24 or Lancaster — each handles differently and carries a different load.</li>
-            <li>Bombs carry forward as they fall: fly high and accept the scatter, or go in low and pay for it.</li>
-            <li>Take off and land on a real runway, in a crosswind, with the group behind you.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Weather &amp; the war</h3>
-          <ul>
-            <li>Every briefing has a forecast — and the real weather can be better or worse.</li>
-            <li>By day, fly in a box of six with P-47, P-51 or Spitfire escorts. By night, fly alone through searchlights and night fighters.</li>
-            <li>Aim your gunners, fight engine fires, and watch your fuel.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Tour of operations</h3>
-          <ul>
-            <li>Sign on with a named crew for 10 operations or a full tour.</li>
-            <li>Your men gain experience and win medals. Some are wounded — and some don't come back.</li>
-            <li>An instructor talks you through every control on the training flight.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="gallery" aria-label="Screenshots">
-        <button class="g1" data-full="assets/shot-ruhr.jpg"><img src="assets/shot-ruhr-sm.jpg" srcset="assets/shot-ruhr-sm.jpg 640w, assets/shot-ruhr.jpg 1600w" sizes="(max-width:860px) 100vw, 710px" width="640" height="360" alt="Bombing the Ruhr Steelworks under flak" loading="lazy"></button>
-        <button class="g2" data-full="assets/shot-briefing.jpg"><img src="assets/shot-briefing-sm.jpg" srcset="assets/shot-briefing-sm.jpg 640w, assets/shot-briefing.jpg 1600w" sizes="(max-width:860px) 50vw, 350px" width="640" height="360" alt="Mission briefing and target file" loading="lazy"></button>
-        <button class="g3" data-full="assets/shot-panzer.jpg"><img src="assets/shot-panzer-sm.jpg" srcset="assets/shot-panzer-sm.jpg 640w, assets/shot-panzer.jpg 1600w" sizes="(max-width:860px) 50vw, 350px" width="640" height="360" alt="Attacking a Panzer column in winter" loading="lazy"></button>
-        <button class="g4" data-full="assets/shot-atlantic-wall.jpg"><img src="assets/shot-atlantic-wall-sm.jpg" srcset="assets/shot-atlantic-wall-sm.jpg 640w, assets/shot-atlantic-wall.jpg 1600w" sizes="(max-width:860px) 50vw, 530px" width="640" height="360" alt="B-24s over the Atlantic Wall through cloud" loading="lazy"></button>
-        <button class="g5" data-full="assets/shot-oil-plant.jpg"><img src="assets/shot-oil-plant-sm.jpg" srcset="assets/shot-oil-plant-sm.jpg 640w, assets/shot-oil-plant.jpg 1600w" sizes="(max-width:860px) 50vw, 530px" width="640" height="360" alt="Night raid on a synthetic oil plant" loading="lazy"></button>
-      </div>
-
-      <div style="height:72px"></div>
-
-      <div class="split">
-        <div class="dossier">
-          <div class="stamp">Free Demo</div>
-          <h3>Operational details</h3>
-          <dl>
-            <dt>Platform</dt><dd>Windows</dd>
-            <dt>Controls</dt><dd>Keyboard &amp; mouse, Xbox or PlayStation controller, or touch screen</dd>
-            <dt>Settings</dt><dd>Three difficulty levels · day, dusk or night take-offs · reduced-detail mode for older PCs</dd>
-            <dt>Demo</dt><dd>Training flight + Channel Convoy, Atlantic Wall Battery and Luftwaffe Airfield</dd>
-            <dt>Privacy</dt><dd>No ads, no accounts, no tracking. Progress is saved only on your device.</dd>
-            <dt>Status</dt><dd>In development</dd>
-          </dl>
-        </div>
-        <div>
-          <img src="assets/cover.jpg" width="630" height="500" alt="Skies Over Europe — Heavy Bombers 1943–1945" style="border:1px solid #3b402b;margin-bottom:24px" loading="lazy">
-          <div class="btns">
-            <a class="btn primary" href="https://reynoldsstudio.itch.io/skies-over-europe">Download on itch.io</a>
+      <div class="games">
+        <article class="game">
+          <a class="art" href="skies-over-europe/" tabindex="-1" aria-hidden="true"><img src="assets/shot-ruhr-sm.jpg" srcset="assets/shot-ruhr-sm.jpg 640w, assets/shot-ruhr.jpg 1600w" sizes="(max-width:860px) 100vw, 540px" width="640" height="360" alt=""></a>
+          <div class="body">
+            <ul class="tags" aria-label="At a glance"><li>Windows</li><li>Free demo</li><li>In development</li></ul>
+            <h3 class="stencil"><a href="skies-over-europe/">Skies Over Europe</a></h3>
+            <p>Fly B-17s, B-24s and Lancasters into the flak over Occupied Europe, 1943–45. Lead your group across the Channel, find the target through the cloud — and try to get everyone home.</p>
+            <div class="btns">
+              <a class="btn primary small" href="skies-over-europe/">Game page</a>
+              <a class="btn ghost small" href="https://reynoldsstudio.itch.io/skies-over-europe">Free demo on itch.io</a>
+            </div>
           </div>
-        </div>
+        </article>
+
+        <article class="game">
+          <a class="art" href="grid-iron/" tabindex="-1" aria-hidden="true"><img src="assets/gi-field-sm.jpg" srcset="assets/gi-field-sm.jpg 640w, assets/gi-field.jpg 1600w" sizes="(max-width:860px) 100vw, 540px" width="640" height="360" alt=""></a>
+          <div class="body">
+            <ul class="tags" aria-label="At a glance"><li>Web browser</li><li>Free to play</li><li>Out now</li></ul>
+            <h3 class="stencil"><a href="grid-iron/">Grid-Iron Strategy</a></h3>
+            <p>You're the coach, not the quarterback. Call every play on offense and defense, manage the clock, play through the weather and take your team through a full season.</p>
+            <div class="btns">
+              <a class="btn primary small" href="grid-iron/">Game page</a>
+              <a class="btn ghost small" href="https://www.grid-iron-football.com">Play free now</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="gridiron" id="grid-iron">
+  <section class="band" id="about">
     <div class="wrap split">
-      <div>
-        <div class="eyebrow">Also from Reynolds Studio</div>
-        <h2 class="stencil">Grid-Iron Strategy</h2>
-        <p style="color:#d8cfb6">A football strategy game you play right in your browser. Call the plays and follow every snap in the play-by-play — from the coin toss at midfield to the final whistle, with weather, injuries, fumbles and interceptions along the way.</p>
-        <div class="btns" style="margin-top:26px">
-          <a class="btn primary" href="https://www.grid-iron-football.com">Play Grid-Iron</a>
-        </div>
+      <div class="prose">
+        <div class="eyebrow">About the studio</div>
+        <h2 class="stencil">Made the long way</h2>
+        <p>Reynolds Studio is the independent game studio of Dan Reynolds, making strategy games for Windows and the web.</p>
+        <p>Skies Over Europe began more than 25 years ago as a Windows game built on DirectX, sat on the shelf for years, and was brought back to life in 2026. Grid-Iron Strategy is a free football game you play right in your browser, with nothing to install and no account to create.</p>
       </div>
-      <a href="https://www.grid-iron-football.com" class="field" aria-label="Play Grid-Iron Strategy" style="text-decoration:none"><span>Grid-Iron<br>Strategy</span></a>
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="wrap">
-      <div class="eyebrow">About the studio</div>
-      <h2 class="stencil">25 years in the making</h2>
-      <p>Reynolds Studio is the independent game studio of Dan Reynolds. Skies Over Europe began more than 25 years ago as a Windows game built on DirectX, sat on the shelf for years, and was brought back to life in 2026.</p>
-      <p>Questions, feedback or bug reports? Write to <a href="mailto:info@reynolds-studio.com">info@reynolds-studio.com</a>.</p>
+      <div class="dossier" id="contact">
+        <h3>Contact</h3>
+        <p style="margin:.4em 0 0">Questions, feedback or bug reports are always welcome.</p>
+        <dl>
+          <dt>Email</dt><dd><a href="mailto:info@reynolds-studio.com">info@reynolds-studio.com</a></dd>
+          <dt>Downloads</dt><dd><a href="https://reynoldsstudio.itch.io/">reynoldsstudio.itch.io</a></dd>
+          <dt>Play online</dt><dd><a href="https://www.grid-iron-football.com">grid-iron-football.com</a></dd>
+        </dl>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr">2026</span> Reynolds Studio</span>
-    <span><a href="https://reynoldsstudio.itch.io/">itch.io</a> · <a href="mailto:info@reynolds-studio.com">info@reynolds-studio.com</a></span>
+    <span>© <span class="yr">2026</span> Reynolds Studio</span>
+    <span><a href="skies-over-europe/">Skies Over Europe</a> · <a href="grid-iron/">Grid-Iron Strategy</a> · <a href="mailto:info@reynolds-studio.com">info@reynolds-studio.com</a></span>
   </div>
 </footer>
 
-<dialog id="lb" aria-label="Screenshot">
-  <form method="dialog"><button aria-label="Close">Close ✕</button></form>
-  <img id="lbimg" alt="">
-</dialog>
-
-<script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
-  const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg');
-  document.querySelectorAll('.gallery button').forEach(b => b.addEventListener('click', () => {
-    lbimg.src = b.dataset.full; lbimg.alt = b.querySelector('img').alt;
-    if (lb.showModal) lb.showModal(); else window.open(b.dataset.full);
-  }));
-  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
