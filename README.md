@@ -1,2 +1,2 @@
 # reynolds-studio-site
-main page for my game dev
+main page for Reynolds-studio game dev
