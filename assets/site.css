@@ -29,9 +29,12 @@ a:hover{color:var(--paper)}
 /* header */
 header.top{position:absolute;inset:0 0 auto 0;z-index:5}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
-.brand{display:flex;align-items:center;gap:10px;font-family:"Stardos Stencil",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);text-decoration:none;font-size:1.05rem;white-space:nowrap}
-.brand .mark{display:inline-grid;place-items:center;width:30px;height:30px;border:2px solid var(--brass);font-size:1.05rem;letter-spacing:0;line-height:1;padding-top:2px}
-.brand:hover{color:var(--paper)}
+/* studio logo: the R mark and the REYNOLDS-STUDIO wordmark, recoloured to --paper */
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+.brand img{width:auto}
+.brand .mark{height:32px}
+.brand .word{height:12px}
+.brand:hover img,.brand:focus-visible img{filter:drop-shadow(0 0 6px rgba(201,164,90,.55))}
 nav{white-space:nowrap}
 nav a{color:var(--paper);text-decoration:none;margin-left:26px;font-size:.95rem;opacity:.85}
 nav a:hover{opacity:1;color:var(--brass)}
@@ -41,6 +44,8 @@ nav a[aria-current="page"]{opacity:1;color:var(--brass)}
 .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;padding:0;background-color:var(--night);background-position:center;background-size:cover;background-repeat:no-repeat}
 .hero .wrap{position:relative;padding-top:96px;padding-bottom:9vh;width:100%}
 .hero h1{font-size:clamp(3rem,9vw,6.6rem);line-height:.95;margin:.25em 0 .15em;color:var(--paper);text-shadow:0 3px 30px rgba(0,0,0,.6)}
+.hero h1.logo{margin:.45em 0 .1em;line-height:0}
+.hero h1.logo img{width:clamp(260px,42vw,520px);filter:drop-shadow(0 3px 24px rgba(0,0,0,.7))}
 .rule{width:90px;height:2px;background:var(--brass);margin:18px 0 20px}
 .hero p.lede{max-width:40rem;font-size:1.2rem;color:#e6dcc3;margin:0 0 28px}
 .hero-skies{background-image:linear-gradient(180deg,rgba(21,23,15,.55) 0%,rgba(21,23,15,.2) 35%,rgba(21,23,15,.85) 78%,var(--night) 100%),url(hero.jpg)}
@@ -157,8 +162,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   section{padding:72px 0}
 }
 @media(max-width:520px){
-  .brand{font-size:.95rem;letter-spacing:.06em;gap:8px}
-  .brand .mark{width:26px;height:26px;font-size:.95rem}
+  .brand{gap:8px}
+  .brand .mark{height:28px}
+  .brand .word{height:9px}
   nav a{margin-left:14px;font-size:.88rem}
   .hide-xs{display:none}
   .dossier dl{grid-template-columns:1fr;gap:2px}
@@ -166,6 +172,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   dialog form{top:6px;right:6px}
   dialog button{padding:5px 9px;font-size:.75rem;letter-spacing:.12em}
 }
-@media(max-width:360px){
+@media(max-width:380px){
   .brand .word{display:none}
 }
