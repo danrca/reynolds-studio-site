@@ -112,6 +112,9 @@ h3{font-family:"Stardos Stencil",sans-serif;text-transform:uppercase;letter-spac
 .gallery.four .g1 img{height:auto}
 .gallery.four .g2,.gallery.four .g3,.gallery.four .g4{grid-column:span 2}
 
+/* gameplay video, the full width of the column */
+.reel{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:36px;border:1px solid var(--line);background:#000}
+
 dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1600px)}
 dialog::backdrop{background:rgba(10,10,6,.9)}
 dialog img{max-height:88vh;width:auto;margin:auto;border:1px solid #555}
