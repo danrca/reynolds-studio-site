@@ -98,6 +98,7 @@ h3{font-family:"Stardos Stencil",sans-serif;text-transform:uppercase;letter-spac
 .card li{margin:.35em 0}
 
 /* gallery: g1 spans 4 of 6 columns and 2 rows, which is ~16:9, so the main shot is not cropped */
+.gallery-title{margin:48px 0 0}
 .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:36px}
 .gallery button{all:unset;cursor:zoom-in;display:block;border:1px solid var(--line);overflow:hidden}
 .gallery button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
